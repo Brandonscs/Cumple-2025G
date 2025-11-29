@@ -1,0 +1,223 @@
+/* ================================
+   CONTENEDOR GENERAL
+================================ */
+.contenedor {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================================
+   VIDEO DE FONDO (FULLSCREEN)
+================================ */
+.video-fondo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  z-index: -1;
+  opacity: 0.40;
+}
+
+/* ================================
+   CARD PRINCIPAL
+================================ */
+.card-video {
+  width: 85%;
+  max-width: 420px;
+
+  padding: 12px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 230, 120, 0.85),
+    rgba(255, 255, 255, 0.9)
+  );
+  backdrop-filter: blur(6px);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  z-index: 5;
+}
+
+/* ================================
+   VIDEO PRINCIPAL
+================================ */
+.video-principal {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+/* ================================
+   TEXTO CENTRADO SOBRE EL VIDEO
+================================ */
+.texto-parrafo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 75%;
+  padding: 16px 20px;
+
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+
+  color: #4a3719;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 230, 120, 0.65),
+    rgba(255, 255, 255, 0.6)
+  );
+  border-radius: 18px;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+  transition: opacity 0.55s ease-in-out;
+  z-index: 8;
+
+  pointer-events: none; /* evita clics cuando hay texto */
+}
+
+.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================================
+   BOTÓN DE MÚSICA
+================================ */
+.btn-musica {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+
+  background: #8b5a2b;
+  border: none;
+  border-radius: 50%;
+
+  width: 60px;
+  height: 60px;
+  font-size: 28px;
+
+  color: white;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, background 0.25s ease;
+
+  z-index: 10;
+}
+
+.btn-musica:hover {
+  transform: scale(1.12);
+  background: #a06b3a;
+}
+
+.btn-musica:active {
+  transform: scale(0.92);
+}
+
+/* ================================
+   FLECHAS
+================================ */
+.flecha {
+  position: absolute;
+  bottom: 25px;
+
+  background: #8b5a2b;
+  border: none;
+  border-radius: 50%;
+
+  width: 55px;
+  height: 55px;
+
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  transition: transform 0.25s ease, background 0.25s ease, opacity 0.25s ease;
+
+  z-index: 10;
+}
+
+.flecha:hover {
+  transform: scale(1.12);
+  background: #a06b3a;
+}
+
+.flecha:active {
+  transform: scale(0.92);
+}
+
+/* Posiciones */
+.flecha-izq {
+  left: 20px;
+}
+
+.flecha-der {
+  left: 95px;
+}
+
+/* Estado desactivado */
+.flecha.desactivada {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .card-video {
+    width: 92%;
+  }
+
+  .flecha {
+    width: 50px;
+    height: 50px;
+    font-size: 26px;
+  }
+
+  .btn-musica {
+    width: 55px;
+    height: 55px;
+    font-size: 26px;
+  }
+}
+
+
